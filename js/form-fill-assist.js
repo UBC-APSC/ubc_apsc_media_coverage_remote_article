@@ -27,10 +27,12 @@
 						const value = el.type === 'radio'
 							? document.querySelector('input[name="field_announcement_type"]:checked')?.value
 							: el.value;
-						if (externalId && String(value) !== String(externalId)) return;
+						const isExternal = externalId !== '' && String(value) === String(externalId);
 
 						const details = document.getElementById('edit-group-original-article-source');
-						if (details) details.open = true;
+						if (details) details.open = isExternal;
+
+						if (!isExternal) return;
 
 						const input = document.querySelector('.remote-article-url, input[name="remote_article__url"]');
 						if (!input) return;
